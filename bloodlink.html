@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BloodLink</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   BLOODLINK DESIGN SYSTEM
+   Apple HIG + Android Material compliant
+   White dominant · Red accent only · Inter
+   Status bar: 54px · Dynamic Island: 126×37px @ top:8px
+   Touch targets: 48px min · Radius: 16px · Base: 8px grid
+============================================================ */
+:root {
+  --red:      #E02020;
+  --red-dark: #B01010;
+  --red-bg:   #FFF0F0;
+  --red-mid:  #F5C0C0;
+  --blue:     #1A56DB;
+  --white:    #FFFFFF;
+  --bg:       #F7F7F7;
+  --border:   #EBEBEB;
+  --t1:       #111111;
+  --t2:       #444444;
+  --t3:       #888888;
+  --ok:       #16A34A;
+  --ok-bg:    #F0FDF4;
+  --warn:     #D97706;
+  --warn-bg:  #FFFBEB;
+  --s1:8px; --s2:16px; --s3:24px; --s4:32px;
+  --r:16px; --pill:100px;
+  --sh: 0 1px 6px rgba(0,0,0,0.07);
+  --sh2: 0 2px 16px rgba(0,0,0,0.10);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+body{
+  background:#D8D8D8;
+  min-height:100vh;
+  display:flex;align-items:flex-start;justify-content:center;
+  font-family:'Inter',sans-serif;
+  padding:24px 0 60px;
+}
+
+/* ── PHONE ── */
+.phone{
+  width:390px;min-height:844px;
+  background:var(--bg);
+  border-radius:48px;overflow:hidden;
+  box-shadow:0 32px 80px rgba(0,0,0,0.20);
+  position:relative;display:flex;flex-direction:column;
+}
+
+/* ── STATUS BAR — Apple iPhone 15 Pro compliant ──
+   Height: 54px
+   Dynamic Island: 126×37px, top:8px, centered
+   Time: left, vertically centered to pill
+   Icons: right, vertically centered to pill
+*/
+.sb{
+  height:54px;
+  display:flex;align-items:center;
+  justify-content:space-between;
+  padding:0 24px;
+  position:relative;z-index:20;
+  flex-shrink:0;
+  background:var(--white);
+}
+.sb.red-sb{background:var(--red);}
+.sb.trans-sb{background:transparent;position:absolute;top:0;left:0;right:0;}
+
+/* Dynamic Island pill */
+.di{
+  width:126px;height:37px;
+  background:#111;border-radius:20px;
+  position:absolute;top:8px;
+  left:50%;transform:translateX(-50%);
+  z-index:21;
+}
+.sb.red-sb .di{background:rgba(0,0,0,0.5);}
+
+/* Time — left of pill, same vertical center as pill (pill center = 8+18.5 = 26.5px from top, sb height 54px so center = 27px) */
+.sb-time{
+  font-size:15px;font-weight:700;
+  color:var(--t1);line-height:1;
+  position:relative;z-index:22;
+}
+.sb.red-sb .sb-time{color:white;}
+
+/* Icons — right */
+.sb-icons{
+  display:flex;gap:6px;align-items:center;
+  position:relative;z-index:22;
+  color:var(--t1);
+}
+.sb.red-sb .sb-icons{color:white;}
+
+/* ── SCREENS ── */
+.screen{
+  display:none;flex-direction:column;flex:1;
+  overflow-y:auto;overflow-x:hidden;
+  scrollbar-width:none;
+  padding-bottom:calc(72px + env(safe-area-inset-bottom,34px));
+  background:var(--white);
+}
+.screen::-webkit-scrollbar{display:none;}
+.screen.active{display:flex;}
+.screen.bg{background:var(--bg);}
+
+/* ── BOTTOM NAV ── */
+.bnav{
+  position:absolute;bottom:0;left:0;right:0;
+  height:auto;min-height:64px;
+  padding-top:8px;
+  padding-bottom:env(safe-area-inset-bottom,20px);
+  background:var(--white);
+  border-top:1px solid var(--border);
+  display:flex;align-items:flex-start;justify-content:space-around;
+  z-index:100;
+}
+.ni{
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  min-width:48px;min-height:48px;padding:4px 6px;
+  cursor:pointer;border-radius:var(--r);
+}
+.ni svg{width:22px;height:22px;fill:none;stroke:var(--t3);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.ni span{font-size:10px;font-weight:600;color:var(--t3);}
+.ni.on svg{stroke:var(--red);}
+.ni.on span{color:var(--red);}
+/* Raised centre button */
+.ni-c{display:flex;flex-direction:column;align-items:center;cursor:pointer;margin-top:-20px;}
+.ni-c-btn{
+  width:52px;height:52px;background:var(--red);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 14px rgba(224,32,32,0.32);
+}
+.ni-c-btn svg{width:24px;height:24px;fill:none;stroke:white;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;}
+.ni-c span{font-size:10px;font-weight:700;color:var(--red);margin-top:3px;}
+
+/* ── SHARED COMPONENTS ── */
+.back-row{display:flex;align-items:center;padding:var(--s1) var(--s2) 0;min-height:44px;}
+.back{
+  display:flex;align-items:center;gap:4px;
+  background:none;border:none;cursor:pointer;
+  min-width:44px;min-height:44px;padding:0;
+  font-family:'Inter',sans-serif;font-size:14px;font-weight:600;
+  color:var(--red);
+}
+.back svg{width:20px;height:20px;}
+.back.w{color:white;}
+.nav-title{
+  flex:1;text-align:center;
+  font-size:16px;font-weight:700;color:var(--t1);
+  padding-right:44px;
+}
+.nav-title.w{color:white;}
+
+.ph{font-size:22px;font-weight:800;color:var(--t1);padding:var(--s2) var(--s2) 4px;}
+.ps{font-size:14px;color:var(--t3);padding:0 var(--s2) var(--s2);}
+.sec{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:var(--t3);padding:0 var(--s2);margin-bottom:var(--s1);}
+
+/* Buttons */
+.btn-r{background:var(--red);color:white;border:none;border-radius:var(--pill);height:54px;font-family:'Inter',sans-serif;font-size:16px;font-weight:700;cursor:pointer;width:100%;}
+.btn-b{background:transparent;color:var(--blue);border:2.5px solid var(--blue);border-radius:var(--pill);height:54px;font-family:'Inter',sans-serif;font-size:16px;font-weight:700;cursor:pointer;width:100%;}
+.btn-o{background:transparent;color:var(--red);border:2.5px solid var(--red);border-radius:var(--pill);height:54px;font-family:'Inter',sans-serif;font-size:16px;font-weight:700;cursor:pointer;width:100%;}
+.btn-sm{height:40px;font-size:14px;border-radius:var(--pill);border:none;font-family:'Inter',sans-serif;font-weight:700;cursor:pointer;padding:0 var(--s2);}
+
+/* Blood type badge — circular */
+.bt{
+  border-radius:50%;background:var(--red);color:white;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;flex-shrink:0;
+}
+.bt-lg{width:64px;height:64px;font-size:18px;}
+.bt-md{width:52px;height:52px;font-size:16px;}
+.bt-sm{width:40px;height:40px;font-size:13px;}
+.bt-xl{width:96px;height:96px;font-size:26px;}
+
+/* Cards */
+.card{background:var(--white);border-radius:var(--r);box-shadow:var(--sh);margin:0 var(--s2) var(--s1);}
+
+/* Request row */
+.rrow{
+  background:var(--white);border-radius:var(--r);
+  box-shadow:var(--sh);margin:0 var(--s2) var(--s1);
+  padding:var(--s2);display:flex;align-items:center;gap:var(--s2);
+  cursor:pointer;min-height:76px;
+  border-left:4px solid transparent;
+}
+.rrow.crit{border-left-color:var(--red);}
+.rrow.high{border-left-color:var(--warn);}
+.rrow.norm{border-left-color:var(--border);}
+.ri h4{font-size:15px;font-weight:700;color:var(--t1);}
+.ri p{font-size:13px;color:var(--t3);margin-top:3px;}
+.ri-right{margin-left:auto;text-align:right;flex-shrink:0;}
+.ri-dist{font-size:14px;font-weight:700;color:var(--red);}
+.ri-time{font-size:12px;color:var(--t3);}
+
+/* Tags */
+.tag{display:inline-flex;align-items:center;border-radius:8px;padding:4px 10px;font-size:12px;font-weight:700;}
+.tag-r{background:var(--red-bg);color:var(--red);}
+.tag-g{background:var(--ok-bg);color:var(--ok);}
+.tag-w{background:var(--warn-bg);color:var(--warn);}
+.tag-b{background:#EEF2FF;color:var(--blue);}
+
+/* Input */
+.inp{background:var(--bg);border:2px solid transparent;border-radius:12px;padding:0 var(--s2);height:52px;font-size:15px;font-family:'Inter',sans-serif;color:var(--t1);width:100%;outline:none;}
+.inp:focus{border-color:var(--red);background:var(--white);}
+.lbl{font-size:13px;font-weight:600;color:var(--t2);margin-bottom:6px;display:block;}
+.ig{margin-bottom:var(--s2);}
+
+/* Blood type grid */
+.btg{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:var(--s2);}
+.bto{
+  aspect-ratio:1;border-radius:50%;background:var(--bg);border:none;
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;font-weight:800;color:var(--t2);
+  cursor:pointer;font-family:'Inter',sans-serif;min-height:52px;
+}
+.bto.on{background:var(--red);color:white;}
+
+/* Toggle */
+.tog{width:44px;height:26px;background:var(--border);border-radius:100px;position:relative;cursor:pointer;flex-shrink:0;transition:background .15s;}
+.tog.on{background:var(--red);}
+.tog::after{content:'';position:absolute;width:20px;height:20px;background:white;border-radius:50%;top:3px;left:3px;transition:left .15s;box-shadow:0 1px 3px rgba(0,0,0,.2);}
+.tog.on::after{left:21px;}
+
+/* Setting row */
+.srow{display:flex;align-items:center;gap:var(--s2);padding:var(--s2);border-bottom:1px solid var(--border);min-height:64px;background:var(--white);}
+.srow:last-child{border-bottom:none;}
+.srow .ico{font-size:20px;flex-shrink:0;}
+.srow h4{font-size:14px;font-weight:600;color:var(--t1);}
+.srow p{font-size:12px;color:var(--t3);margin-top:2px;}
+.srow .sr{margin-left:auto;}
+
+/* Avatar */
+.av{border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;color:white;font-weight:800;flex-shrink:0;}
+
+/* Live dot */
+.live{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--red);}
+.ldot{width:8px;height:8px;border-radius:50%;background:var(--red);}
+
+/* Step dots */
+.dots{display:flex;gap:8px;justify-content:center;margin:var(--s2) 0 var(--s1);}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--border);}
+.dot.on{background:var(--red);width:24px;border-radius:4px;}
+
+/* Privacy badge */
+.priv{
+  background:#F0F4FF;border:1px solid #C7D7FF;
+  border-radius:var(--r);padding:10px var(--s2);
+  margin:0 var(--s2) var(--s1);
+  display:flex;gap:10px;align-items:flex-start;
+}
+.priv p{font-size:12px;color:#3B5BDB;line-height:1.5;}
+
+/* Blood drop SVG helper */
+.drop{display:flex;justify-content:center;}
+</style>
+</head>
+<body>
+<div class="phone">
+
+<!-- ═══════════ STATUS BAR ═══════════ -->
+<div class="sb" id="sb">
+  <span class="sb-time" id="sbTime">9:41</span>
+  <div class="di" id="di"></div>
+  <div class="sb-icons">
+    <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor"><rect x="0" y="3" width="3" height="9" rx="1"/><rect x="4.5" y="2" width="3" height="10" rx="1"/><rect x="9" y="0" width="3" height="12" rx="1"/><rect x="13.5" y="0" width="2.5" height="12" rx="1" opacity=".3"/></svg>
+    <svg width="15" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1.5 8.5C5 5 9.5 3 12 3s7 2 10.5 5.5"/><path d="M5 12c1.8-1.8 4.3-3 7-3s5.2 1.2 7 3"/><circle cx="12" cy="19" r="1" fill="currentColor"/></svg>
+    <svg width="25" height="12" viewBox="0 0 25 12"><rect x="0" y="1" width="22" height="10" rx="2.5" stroke="currentColor" stroke-width="1.5" fill="none"/><rect x="1.5" y="2.5" width="17" height="7" rx="1.5" fill="currentColor"/><path d="M23.5 4v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════
+     SPLASH
+═══════════════════════════════════ -->
+<div id="splash" class="screen active" style="justify-content:space-between;align-items:stretch;padding:0;">
+
+  <!-- Top section — logo + hero content -->
+  <div style="display:flex;flex-direction:column;align-items:center;padding:var(--s4) var(--s3) 0;padding-top:48px;">
+
+    <!-- BloodLink wordmark -->
+    <div style="font-family:'Barlow Condensed',sans-serif;font-size:42px;font-weight:800;color:#E02020;letter-spacing:1px;line-height:1;margin-bottom:var(--s4);">BloodLink</div>
+
+    <!-- Large blood drop -->
+    <svg width="96" height="120" viewBox="0 0 72 90" fill="none" style="margin-bottom:var(--s3);">
+      <path d="M36 4C36 4 6 42 6 60C6 76 19.4 88 36 88C52.6 88 66 76 66 60C66 42 36 4 36 4Z" fill="#C00000"/>
+      <path d="M36 14C36 14 10 48 10 60C10 74 21.8 84 36 84C50.2 84 62 74 62 60C62 48 36 14 36 14Z" fill="#E02020"/>
+      <ellipse cx="26" cy="44" rx="8" ry="13" fill="rgba(255,255,255,0.20)" transform="rotate(-20 26 44)"/>
+    </svg>
+
+    <!-- Headline -->
+    <div style="font-size:36px;font-weight:800;color:var(--t1);text-align:center;line-height:1.15;margin-bottom:var(--s2);">Save a life<br>in 60 seconds.</div>
+
+    <!-- Subtitle -->
+    <div style="font-size:15px;color:var(--t3);text-align:center;line-height:1.7;">Request blood fast or find<br>verified donors nearby.</div>
+  </div>
+
+  <!-- Flexible spacer -->
+  <div style="flex:1;"></div>
+
+  <!-- Bottom section — buttons pinned to bottom -->
+  <div style="padding:0 var(--s3) 40px;display:flex;flex-direction:column;gap:14px;">
+    <button class="btn-r" onclick="go('r-signup')" style="height:56px;font-size:17px;">Request Blood</button>
+    <button class="btn-b" onclick="go('d-signup')" style="height:56px;font-size:17px;">Donate Blood</button>
+    <div style="text-align:center;font-size:14px;color:var(--t3);margin-top:4px;">Already registered? <span style="color:var(--blue);font-weight:600;cursor:pointer;" onclick="go('signin')">Sign in</span></div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════
+     SIGN IN
+═══════════════════════════════════ -->
+<div id="signin" class="screen">
+  <div class="back-row"><button class="back" onclick="go('splash')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>Back</button></div>
+  <div class="ph">Sign in</div>
+  <div style="font-family:'Barlow Condensed',sans-serif;font-size:30px;font-weight:800;color:#E02020;letter-spacing:1px;margin:0 var(--s2) 4px;">BloodLink</div>
+  <div class="ps">Welcome back. Sign in to continue.</div>
+  <div style="padding:0 var(--s2);">
+    <div class="ig"><label class="lbl">Phone number or email</label><input class="inp" placeholder="+234 or email address"/></div>
+    <div class="ig"><label class="lbl">Password</label><input class="inp" type="password" placeholder="Enter your password"/></div>
+    <div style="text-align:right;margin-bottom:var(--s3);"><span style="font-size:14px;color:var(--red);font-weight:600;cursor:pointer;">Forgot password?</span></div>
+    <button class="btn-r" onclick="go('d-home')">Sign in as Donor</button>
+    <div style="height:10px;"></div>
+    <button class="btn-o" onclick="go('r-home')">Sign in as Requester</button>
+    <div style="text-align:center;margin-top:var(--s2);font-size:14px;color:var(--t3);">No account? <span style="color:var(--blue);font-weight:600;cursor:pointer;" onclick="go('splash')">Sign up</span></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════
+     DONOR SIGN UP (3 steps)
+═══════════════════════════════════ -->
+<div id="d-signup" class="screen">
+  <div class="back-row"><button class="back" onclick="go('splash')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>Back</button></div>
+
+  <!-- Step 1 -->
+  <div id="ds1" style="padding:0 var(--s2);display:flex;flex-direction:column;gap:var(--s1);">
+    <div class="ph" style="padding:var(--s1) 0 4px;">Create account</div>
+    <div class="ps" style="padding:0 0 var(--s1);">I want to donate blood</div>
+    <div class="ig"><label class="lbl">Full name</label><input class="inp" placeholder="Your full name"/></div>
+    <div class="ig"><label class="lbl">Phone number</label><input class="inp" placeholder="+234 — shared only after a confirmed match"/></div>
+    <div class="ig"><label class="lbl">Email address</label><input class="inp" placeholder="Your email"/></div>
+    <div class="ig"><label class="lbl">Password</label><input class="inp" type="password" placeholder="Create a password"/></div>
+    <div class="dots"><div class="dot on"></div><div class="dot"></div><div class="dot"></div></div>
+    <button class="btn-r" onclick="showStep('ds',2)">Continue →</button>
+  </div>
+
+  <!-- Step 2 -->
+  <div id="ds2" style="display:none;flex-direction:column;">
+    <div class="ph">Your blood type</div>
+    <div class="ps">Helps us match you to urgent requests</div>
+    <div class="card"><div style="padding:var(--s2) var(--s2) 0;font-size:15px;font-weight:700;color:var(--t1);">Select your blood type</div>
+    <div class="btg"><div class="bto" onclick="pickBT(this)">A+</div><div class="bto" onclick="pickBT(this)">A−</div><div class="bto" onclick="pickBT(this)">B+</div><div class="bto" onclick="pickBT(this)">B−</div><div class="bto on" onclick="pickBT(this)">O+</div><div class="bto" onclick="pickBT(this)">O−</div><div class="bto" onclick="pickBT(this)">AB+</div><div class="bto" onclick="pickBT(this)">AB−</div></div>
+    <div style="padding:0 var(--s2) var(--s2);font-size:12px;color:var(--t3);">Not sure? Select "Unknown" and verify at your first donation.</div></div>
+    <div style="padding:var(--s1) var(--s2) 0;"><div class="bto" onclick="pickBT(this)" style="width:100%;border-radius:var(--r);aspect-ratio:unset;height:48px;">Unknown / Not sure yet</div></div>
+    <div class="dots"><div class="dot"></div><div class="dot on"></div><div class="dot"></div></div>
+    <div style="padding:0 var(--s2);display:flex;gap:10px;">
+      <button class="btn-o" style="flex:1;" onclick="showStep('ds',1)">← Back</button>
+      <button class="btn-r" style="flex:2;" onclick="showStep('ds',3)">Continue →</button>
+    </div>
+  </div>
+
+  <!-- Step 3 -->
+  <div id="ds3" style="display:none;padding:0 var(--s2);flex-direction:column;gap:var(--s1);">
+    <div class="ph" style="padding:var(--s1) 0 4px;">Location & health</div>
+    <div class="ps" style="padding:0 0 var(--s1);">Optional but helps matching</div>
+    <div class="ig"><label class="lbl">Your location / area</label><input class="inp" placeholder="e.g. Ikeja, Lagos"/></div>
+    <div class="ig"><label class="lbl">Any health conditions? (optional)</label>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;">
+        <div class="bto" onclick="this.classList.toggle('on')" style="width:auto;aspect-ratio:unset;border-radius:var(--pill);padding:0 14px;height:40px;font-size:13px;font-weight:600;">Sickle Cell Trait</div>
+        <div class="bto" onclick="this.classList.toggle('on')" style="width:auto;aspect-ratio:unset;border-radius:var(--pill);padding:0 14px;height:40px;font-size:13px;font-weight:600;">Hypertension</div>
+        <div class="bto" onclick="this.classList.toggle('on')" style="width:auto;aspect-ratio:unset;border-radius:var(--pill);padding:0 14px;height:40px;font-size:13px;font-weight:600;">Diabetes</div>
+        <div class="bto on" onclick="this.classList.toggle('on')" style="width:auto;aspect-ratio:unset;border-radius:var(--pill);padding:0 14px;height:40px;font-size:13px;font-weight:600;">None</div>
+      </div>
+    </div>
+    <div class="priv"><span>🔒</span><p><strong>Privacy protected.</strong> Your name and contact details are never shared publicly. They are only revealed to a requester after both sides confirm a match.</p></div>
+    <div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot on"></div></div>
+    <button class="btn-r" onclick="go('d-home')">Create account →</button>
+    <div style="height:var(--s1);"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════
+     REQUESTER SIGN UP
+═══════════════════════════════════ -->
+<div id="r-signup" class="screen">
+  <div class="back-row"><button class="back" onclick="go('splash')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>Back</button></div>
+  <div class="ph">I need blood</div>
+  <div class="ps">Hospital or family — post a request in 60 seconds</div>
+  <div style="padding:0 var(--s2);">
+    <div style="display:flex;gap:10px;margin-bottom:var(--s2);">
+      <div id="rHosp" onclick="setRType('hospital')" style="flex:1;height:48px;border-radius:var(--pill);background:var(--red);border:2px solid var(--red);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:white;cursor:pointer;">🏥 Hospital</div>
+      <div id="rFam" onclick="setRType('family')" style="flex:1;height:48px;border-radius:var(--pill);background:transparent;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:var(--t2);cursor:pointer;">👨‍👩‍👧 Family</div>
+    </div>
+    <div class="ig"><label class="lbl">Your name</label><input class="inp" placeholder="Full name"/></div>
+    <div class="ig"><label class="lbl">Phone number</label><input class="inp" placeholder="+234 — for donor confirmation only"/></div>
+    <div class="ig"><label class="lbl">Email</label><input class="inp" placeholder="Your email address"/></div>
+    <div class="ig"><label class="lbl">Password</label><input class="inp" type="password" placeholder="Create a password"/></div>
+    <div class="priv"><span>🔒</span><p>Your contact details are <strong>never shown publicly.</strong> Donors only see your blood type, hospital name, and urgency. Contact is shared only after a confirmed match.</p></div>
+    <button class="btn-r" onclick="go('r-home')" style="margin-top:var(--s1);">Create account →</button>
+    <div style="text-align:center;margin-top:var(--s2);font-size:14px;color:var(--t3);">Already registered? <span style="color:var(--blue);font-weight:600;cursor:pointer;" onclick="go('signin')">Sign in</span></div>
+    <div style="height:var(--s2);"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════
+     DONOR HOME — live feed
+═══════════════════════════════════ -->
+<div id="d-home" class="screen bg">
+  <!-- Hero card — donor focused -->
+  <div style="background:var(--red-bg);margin:var(--s2);border-radius:var(--r);padding:var(--s3);text-align:center;">
+    <svg width="32" height="40" viewBox="0 0 72 90" fill="none" style="margin-bottom:8px;"><path d="M36 4C36 4 6 42 6 60C6 76 19.4 88 36 88C52.6 88 66 76 66 60C66 42 36 4 36 4Z" fill="#C00000"/><path d="M36 14C36 14 10 48 10 60C10 74 21.8 84 36 84C50.2 84 62 74 62 60C62 48 36 14 36 14Z" fill="#E02020"/></svg>
+    <div style="font-size:17px;font-weight:800;color:var(--t1);margin-bottom:6px;">You are saving lives</div>
+    <div style="font-size:13px;color:var(--t3);margin-bottom:var(--s2);">Respond to urgent requests near you.<br>Your blood type: <strong style="color:var(--red);">O+</strong></div>
+    <button class="btn-r" onclick="go('eligibility')" style="height:44px;font-size:14px;">Check my eligibility today</button>
+  </div>
+
+  <!-- Eligibility check inline -->
+  <div style="background:var(--ok-bg);border:1.5px solid var(--ok);border-radius:var(--r);padding:var(--s2);margin:0 var(--s2) var(--s2);display:flex;align-items:center;gap:var(--s2);cursor:pointer;" onclick="go('eligibility')">
+    <span style="font-size:22px;">✅</span>
+    <div><div style="font-size:13px;font-weight:700;color:var(--ok);">You are eligible to donate today</div><div style="font-size:11px;color:var(--t3);margin-top:2px;">Next eligible after Apr 15 · Tap to check</div></div>
+    <div style="margin-left:auto;color:var(--t3);">›</div>
+  </div>
+
+  <!-- Myth of the Week — rotates daily -->
+  <div id="motw" style="background:white;border-radius:var(--r);box-shadow:var(--sh);margin:0 var(--s2) var(--s2);overflow:hidden;cursor:pointer;" onclick="go('myths')">
+    <div style="background:var(--red);padding:10px var(--s2);display:flex;align-items:center;justify-content:space-between;">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span style="font-size:16px;">💥</span>
+        <span style="font-size:12px;font-weight:800;color:white;text-transform:uppercase;letter-spacing:1px;">Myth of the Week</span>
+      </div>
+      <span style="font-size:11px;color:rgba(255,255,255,0.7);" id="motwDay"></span>
+    </div>
+    <div style="padding:var(--s2);">
+      <div style="font-size:14px;font-weight:700;color:var(--t1);line-height:1.5;margin-bottom:10px;" id="motwMyth"></div>
+      <div style="display:flex;gap:8px;align-items:flex-start;">
+        <span style="font-size:14px;flex-shrink:0;">✅</span>
+        <div style="font-size:13px;color:var(--t2);line-height:1.6;" id="motwTruth"></div>
+      </div>
+      <div style="margin-top:12px;font-size:13px;font-weight:700;color:var(--red);">Read all myths →</div>
+    </div>
+  </div>
+
+  <!-- Live feed -->
+  <div style="display:flex;justify-content:space-between;align-items:center;padding:var(--s1) var(--s2);">
+    <div style="font-size:17px;font-weight:800;color:var(--t1);">Urgent needs near you</div>
+    <div class="live"><div class="ldot"></div>Live</div>
+  </div>
+
+  <!-- Critical request -->
+  <div class="rrow crit" onclick="go('d-req-detail')">
+    <div class="bt bt-md">O−</div>
+    <div class="ri">
+      <h4>O− blood needed</h4>
+      <p>Lagos Island Hospital · 2 units</p>
+      <div style="display:flex;gap:6px;margin-top:4px;"><span class="tag tag-r">🚨 Critical</span></div>
+    </div>
+    <div class="ri-right"><div class="ri-dist">2.1km</div><div class="ri-time">8 min ago</div></div>
+  </div>
+
+  <div class="rrow high" onclick="go('d-req-detail')">
+    <div class="bt bt-md">B−</div>
+    <div class="ri">
+      <h4>B− blood needed</h4>
+      <p>LUTH Blood Bank · 1 unit</p>
+      <div style="display:flex;gap:6px;margin-top:4px;"><span class="tag tag-w">⚠️ High</span></div>
+    </div>
+    <div class="ri-right"><div class="ri-dist">4.3km</div><div class="ri-time">6 min ago</div></div>
+  </div>
+
+  <div class="rrow norm" onclick="go('d-req-detail')">
+    <div class="bt bt-md">A+</div>
+    <div class="ri">
+      <h4>A+ blood needed</h4>
+      <p>Reddington Hospital · 3 units</p>
+      <div style="display:flex;gap:6px;margin-top:4px;"><span class="tag" style="background:var(--bg);color:var(--t2);">Normal</span></div>
+    </div>
+    <div class="ri-right"><div class="ri-dist">6.8km</div><div class="ri-time">15 min ago</div></div>
+  </div>
+
+  <div class="rrow crit" onclick="go('d-req-detail')">
+    <div class="bt bt-md">O+</div>
+    <div class="ri">
+      <h4>O+ blood needed</h4>
+      <p>Family request · Surulere · 2 units</p>
+      <div style="display:flex;gap:6px;margin-top:4px;"><span class="tag tag-r">🚨 Critical</span></div>
+    </div>
+    <div class="ri-right"><div class="ri-dist">3.2km</div><div class="ri-time">2 min ago</div></div>
+  </div>
+
+  <!-- Sickle cell match card -->
+  <div style="height:var(--s1);"></div>
+  <div class="sec">Sickle Cell — Regular Match Needed</div>
+  <div class="rrow" style="border-left:4px solid #7C3AED;cursor:pointer;" onclick="go('sickle')">
+    <div class="bt bt-md" style="background:#7C3AED;">O+</div>
+    <div class="ri"><h4>Tomilola, 8 — Lagos</h4><p>Needs regular O+ donor · Every 6 weeks</p><div style="margin-top:4px;"><span class="tag" style="background:#F5F3FF;color:#7C3AED;">🧬 Sickle Cell</span></div></div>
+    <div class="ri-right" style="color:#7C3AED;font-weight:700;font-size:13px;">Match<br>me →</div>
+  </div>
+
+  <!-- Offline bar -->
+  <div style="height:var(--s1);"></div>
+  <div style="display:flex;align-items:center;gap:var(--s2);padding:var(--s2);margin:0 var(--s2);background:var(--bg);border-radius:var(--r);cursor:pointer;" onclick="go('offline')">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--t2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 1h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+    <span style="font-size:14px;font-weight:600;color:var(--t2);">Offline emergency numbers</span>
+    <div style="margin-left:auto;color:var(--t3);">›</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════
+     DONOR — REQUEST DETAIL (genius card)
+═══════════════════════════════════ -->
+<div id="d-req-detail" class="screen">
+  <div class="back-row"><button class="back" onclick="go('d-home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>Back</button></div>
+
+  <!-- Big blood type — genius hero moment -->
+  <div style="display:flex;flex-direction:column;align-items:center;padding:var(--s2) var(--s2) var(--s3);">
+    <div class="bt bt-xl" style="margin-bottom:var(--s2);">O−</div>
+    <div style="font-size:22px;font-weight:800;color:var(--t1);">O Negative Blood Needed</div>
+    <span class="tag tag-r" style="margin-top:8px;font-size:13px;">🚨 Critical — Respond now</span>
+  </div>
+
+  <!-- All info on one card -->
+  <div class="card" style="margin-bottom:var(--s2);">
+    <div style="display:flex;flex-direction:column;">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:14px var(--s2);border-bottom:1px solid var(--border);"><span style="font-size:14px;color:var(--t3);">Hospital</span><strong style="font-size:14px;">Lagos Island Hospital</strong></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:14px var(--s2);border-bottom:1px solid var(--border);"><span style="font-size:14px;color:var(--t3);">Location</span><strong style="font-size:14px;">Lagos Island</strong></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:14px var(--s2);border-bottom:1px solid var(--border);"><span style="font-size:14px;color:var(--t3);">Units needed</span><strong style="font-size:14px;">2 units</strong></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:14px var(--s2);border-bottom:1px solid var(--border);"><span style="font-size:14px;color:var(--t3);">Distance</span><strong style="font-size:14px;color:var(--red);">2.1km from you</strong></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:14px var(--s2);border-bottom:1px solid var(--border);"><span style="font-size:14px;color:var(--t3);">Posted</span><strong style="font-size:14px;">8 minutes ago</strong></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:14px var(--s2);"><span style="font-size:14px;color:var(--t3);">Donors responding</span><strong style="font-size:14px;">2 others responding</strong></div>
+    </div>
+  </div>
+
+  <!-- Eligibility inline check -->
+  <div style="background:var(--ok-bg);border:1.5px solid var(--ok);border-radius:var(--r);padding:var(--s2);margin:0 var(--s2) var(--s2);display:flex;gap:10px;align-items:center;">
+    <span style="font-size:20px;">✅</span>
+    <div style="font-size:13px;color:var(--ok);line-height:1.5;"><strong>You are eligible to donate today.</strong> Last donation was Jan 15 — over 3 months ago.</div>
+  </div>
+
+  <!-- Privacy note -->
+  <div class="priv"><span>🔒</span><p>Tapping "I can help" sends your blood type and verified status to the hospital. Your full name and phone number are only shared after the hospital confirms the match.</p></div>
+
+  <div style="padding:var(--s2);display:flex;flex-direction:column;gap:10px;">
+    <button class="btn-r" onclick="go('d-confirm')">I can help — respond now</button>
+    <button class="btn-o" onclick="go('d-home')">Not now</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════
+     DONOR — CONFIRM MATCH
+═══════════════════════════════════ -->
+<div id="d-confirm" class="screen" style="justify-content:center;align-items:center;padding:var(--s4) var(--s3);">
+  <div style="font-size:48px;margin-bottom:var(--s2);">🤝</div>
+  <div style="font-size:24px;font-weight:800;color:var(--t1);text-align:center;margin-bottom:var(--s1);">You're being matched</div>
+  <div style="font-size:14px;color:var(--t3);text-align:center;line-height:1.7;margin-bottom:var(--s3);">Lagos Island Hospital has been notified. Once they confirm, your contact details will be shared and you can proceed to donate.</div>
+  <div style="background:var(--red-bg);border-radius:var(--r);padding:var(--s3);width:100%;margin-bottom:var(--s3);">
+    <div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:10px;"><span style="color:var(--t3);">Blood type</span><strong>O Negative (O−)</strong></div>
+    <div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:10px;"><span style="color:var(--t3);">Hospital</span><strong>Lagos Island Hospital</strong></div>
+    <div style="display:flex;justify-content:space-between;font-size:14px;"><span style="color:var(--t3);">Status</span><span class="tag tag-w">⏳ Awaiting confirmation</span></div>
+  </div>
+  <button class="btn-r" onclick="go('d-matched')">Check match status</button>
+  <div style="margin-top:10px;"><button class="btn-o" onclick="go('d-home')">Back to feed</button></div>
+</div>
+
+<!-- ═══════════════════════════════════
+     DONOR — MATCHED (contact revealed)
+═══════════════════════════════════ -->
+<div id="d-matched" class="screen" style="justify-content:center;align-items:center;padding:var(--s4) var(--s3);">
+  <div style="font-size:48px;margin-bottom:var(--s2);">✅</div>
+  <div style="font-size:24px;font-weight:800;color:var(--ok);text-align:center;margin-bottom:var(--s1);">Match confirmed!</div>
+  <div style="font-size:14px;color:var(--t3);text-align:center;line-height:1.7;margin-bottom:var(--s3);">Lagos Island Hospital has confirmed your match. Please go to the hospital now. Contact details below.</div>
+  <div style="background:var(--ok-bg);border:1.5px solid var(--ok);border-radius:var(--r);padding:var(--s3);width:100%;margin-bottom:var(--s3);">
+    <div style="font-size:13px;font-weight:700;color:var(--ok);text-transform:uppercase;letter-spacing:1px;margin-bottom:var(--s2);">Contact Details — Revealed</div>
+    <div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:10px;"><span style="color:var(--t3);">Hospital</span><strong>Lagos Island Hospital</strong></div>
+    <div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:10px;"><span style="color:var(--t3);">Contact person</span><strong>Dr. Okonkwo</strong></div>
+    <div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:10px;"><span style="color:var(--t3);">Phone</span><strong style="color:var(--red);">+234 1 460 2300</strong></div>
+    <div style="display:flex;justify-content:space-between;font-size:14px;"><span style="color:var(--t3);">Address</span><strong>1 Hospital Rd, Lagos Island</strong></div>
+  </div>
+  <button class="btn-r" onclick="go('d-log')">I have donated — Log it</button>
+  <div style="margin-top:10px;"><a href="tel:+23414602300" style="display:block;"><button class="btn-o" style="width:100%;">Call hospital now</button></a></div>
+</div>
+
+<!-- ═══════════════════════════════════
+     DONOR — LOG DONATION
+═══════════════════════════════════ -->
+<div id="d-log" class="screen">
+  <div class="back-row"><button class="back" onclick="go('d-matched')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>Back</button></div>
+  <div class="ph">Log your donation</div>
+  <div class="ps">Keep your record accurate and up to date</div>
+  <div style="padding:0 var(--s2);">
+    <div class="ig"><label class="lbl">Date of donation</label><input class="inp" type="date"/></div>
+    <div class="ig"><label class="lbl">Hospital / Donation centre</label><input class="inp" value="Lagos Island Hospital"/></div>
+    <div class="ig"><label class="lbl">Units donated</label><input class="inp" type="number" value="1"/></div>
+    <div class="ig"><label class="lbl">Any notes (optional)</label><input class="inp" placeholder="e.g. Emergency donation, felt fine after"/></div>
+    <button class="btn-r" onclick="go('d-impact')">Save donation record</button>
+    <div style="height:var(--s2);"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════
+     DONOR — IMPACT / LIVES SAVED
+═══════════════════════════════════ -->
+<div id="d-impact" class="screen" style="background:var(--red);">
+  <div class="back-row"><button class="back w" onclick="go('d-home')"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>Back</button></div>
+  <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:var(--s4) var(--s3);">
+    <div style="font-size:96px;font-weight:900;color:white;line-height:1;">8</div>
+    <div style="font-size:14px;color:rgba(255,255,255,0.7);text-transform:uppercase;letter-spacing:2px;margin-top:4px;">Lives you have saved</div>
+    <div style="font-size:15px;color:rgba(255,255,255,0.6);text-align:center;margin-top:var(--s2);line-height:1.7;">Every drop you give is a story that continues.<br>Thank you, Tomilola.</div>
+  </div>
+  <!-- Thank you messages -->
+  <div style="background:white;border-radius:24px 24px 0 0;padding:var(--s3) var(--s2) var(--s4);">
+    <div style="font-size:17px;font-weight:800;color:var(--t1);margin-bottom:var(--s2);">Thank you messages</div>
+    <div style="background:var(--bg);border-radius:var(--r);padding:var(--s2);margin-bottom:var(--s1);">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;"><div class="av" style="width:36px;height:36px;font-size:16px;">👶</div><div><div style="font-size:13px;font-weight:700;color:var(--t1);">Family in Lagos</div><div style="font-size:11px;color:var(--t3);">March 2026 · O+ donation</div></div></div>
+      <div style="font-size:13px;color:var(--t2);line-height:1.6;font-style:italic;">"Your blood saved my son's life. We will never forget you."</div>
+    </div>
+    <div style="background:var(--bg);border-radius:var(--r);padding:var(--s2);">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;"><div class="av" style="width:36px;height:36px;font-size:16px;">🏥</div><div><div style="font-size:13px;font-weight:700;color:var(--t1);">Lagos Island Hospital</div><div style="font-size:11px;color:var(--t3);">November 2025</div></div></div>
+      <div style="font-size:13px;color:var(--t2);line-height:1.6;font-style:italic;">"You responded in 8 minutes. The patient survived."</div>
+    </div>
+    <div style="margin-top:var(--s2);"><button class="btn-r" onclick="go('d-home')">Back to feed</button></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════
+     REQUESTER HOME
+═══════════════════════════════════ -->
+<div id="r-home" class="screen bg">
+  <div style="background:var(--red);padding:var(--s2) var(--s2) var(--s4);">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:var(--s2);">
+      <div><div style="font-size:13px;color:rgba(255,255,255,0.7);">Welcome back</div><div style="font-size:22px;font-weight:800;color:white;">Tomilola</div></div>
+      <div style="width:44px;height:44px;background:rgba(255,255,255,0.15);border-radius:var(--r);display:flex;align-items:center;justify-content:center;cursor:pointer;">🔔</div>
+    </div>
+  </div>
+
+  <!-- Post new request card -->
+  <div style="background:white;border-radius:var(--r);box-shadow:var(--sh2);margin:calc(-1*var(--s3)) var(--s2) var(--s2);padding:var(--s3);text-align:center;">
+    <div style="font-size:32px;margin-bottom:8px;">🆘</div>
+    <div style="font-size:17px;font-weight:800;color:var(--t1);margin-bottom:6px;">Need blood urgently?</div>
+    <div style="font-size:13px;color:var(--t3);margin-bottom:var(--s2);">Post a request and reach verified donors near you in seconds.</div>
+    <button class="btn-r" onclick="go('r-post')" style="height:48px;font-size:15px;">Post a request now</button>
+  </div>
+
+  <!-- Active requests -->
+  <div class="sec">Your active requests</div>
+  <div style="background:white;border-radius:var(--r);box-shadow:var(--sh);margin:0 var(--s2) var(--s1);padding:var(--s2);cursor:pointer;" onclick="go('r-tracking')">
+    <div style="display:flex;align-items:center;gap:var(--s2);margin-bottom:var(--s2);">
+      <div class="bt bt-md">O−</div>
+      <div><div style="font-size:15px;font-weight:700;color:var(--t1);">O− blood needed</div><div style="font-size:13px;color:var(--t3);">Lagos Island Hospital · 2 units · Posted 8 min ago</div></div>
+      <span class="tag tag-r" style="margin-left:auto;flex-shrink:0;">🚨 Live</span>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+      <div style="background:var(--bg);border-radius:12px;padding:10px;text-align:center;"><div style="font-size:22px;font-weight:800;color:var(--red);">24</div><div style="font-size:11px;color:var(--t3);">Views</div></div>
+      <div style="background:var(--bg);border-radius:12px;padding:10px;text-align:center;"><div style="font-size:22px;font-weight:800;color:var(--red);">3</div><div style="font-size:11px;color:var(--t3);">Responding</div></div>
+      <div style="background:var(--ok-bg);border-radius:12px;padding:10px;text-align:center;"><div style="font-size:22px;font-weight:800;color:var(--ok);">1</div><div style="font-size:11px;color:var(--t3);">Matched</div></div>
+    </div>
+  </div>
+
+  <!-- Offline bar -->
+  <div style="height:var(--s1);"></div>
+  <div style="display:flex;align-items:center;gap:var(--s2);padding:var(--s2);margin:0 var(--s2);background:var(--bg);border-radius:var(--r);cursor:pointer;" onclick="go('offline')">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--t2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 1h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+    <span style="font-size:14px;font-weight:600;color:var(--t2);">Offline emergency numbers</span>
+    <div style="margin-left:auto;color:var(--t3);">›</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════
+     REQUESTER — POST REQUEST
+═══════════════════════════════════ -->
+<div id="r-post" class="screen">
+  <div class="back-row"><button class="back" onclick="go('r-home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>Back</button></div>
+  <div class="ph">Request blood</div>
+  <div class="ps">Fill this quickly to find nearby help</div>
+  <div class="card"><div style="padding:var(--s2) var(--s2) 0;font-size:15px;font-weight:700;color:var(--t1);">Required blood group</div>
+  <div class="btg"><div class="bto on" onclick="pickBT(this)">A+</div><div class="bto" onclick="pickBT(this)">A−</div><div class="bto" onclick="pickBT(this)">B+</div><div class="bto" onclick="pickBT(this)">B−</div><div class="bto" onclick="pickBT(this)">AB+</div><div class="bto" onclick="pickBT(this)">AB−</div><div class="bto" onclick="pickBT(this)">O+</div><div class="bto" onclick="pickBT(this)">O−</div></div></div>
+  <div class="card" style="padding:var(--s2);">
+    <div class="ig"><label class="lbl">How many units are needed?</label><input class="inp" style="width:120px;" type="number" placeholder="e.g. 2"/></div>
+    <div class="ig"><label class="lbl">Hospital name</label><input class="inp" placeholder="Enter the hospital name"/></div>
+    <div class="ig" style="margin-bottom:0;"><label class="lbl">Location</label><input class="inp" placeholder="Enter the hospital location"/></div>
+  </div>
+  <div class="card" style="padding:var(--s2);">
+    <div style="font-size:14px;font-weight:600;color:var(--t1);margin-bottom:var(--s1);">Is this an emergency?</div>
+    <div style="display:flex;gap:10px;">
+      <div id="uN" onclick="setU('n')" style="flex:1;height:44px;border-radius:var(--pill);background:var(--bg);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:var(--t2);cursor:pointer;">Normal</div>
+      <div id="uC" onclick="setU('c')" style="flex:1;height:44px;border-radius:var(--pill);background:transparent;border:2px solid var(--red);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:var(--red);cursor:pointer;">Critical</div>
+    </div>
+  </div>
+  <div class="card" style="padding:var(--s2);display:flex;align-items:center;gap:var(--s2);">
+    <div style="width:40px;height:40px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.118 1.528 5.855L.057 23.57a.75.75 0 00.921.921l5.716-1.47A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.891 0-3.663-.497-5.195-1.367l-.372-.213-3.846.988.998-3.847-.228-.386A10 10 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg></div>
+    <span style="font-size:14px;font-weight:600;color:var(--t1);">Share request to nearby contacts</span>
+    <div class="tog" style="margin-left:auto;" onclick="this.classList.toggle('on')"></div>
+  </div>
+  <div style="padding:var(--s2);"><button class="btn-r" style="height:56px;" onclick="go('r-confirm')">Find blood now</button></div>
+</div>
+
+<!-- ═══════════════════════════════════
+     REQUESTER — CONFIRMATION (request live)
+═══════════════════════════════════ -->
+<div id="r-confirm" class="screen" style="justify-content:center;align-items:center;padding:var(--s4) var(--s3);">
+  <div style="font-size:52px;margin-bottom:var(--s2);">🚨</div>
+  <div style="font-size:26px;font-weight:800;color:var(--t1);text-align:center;margin-bottom:var(--s1);">Your request is live</div>
+  <div style="font-size:14px;color:var(--t3);text-align:center;line-height:1.7;margin-bottom:var(--s3);">Verified donors near you have been notified. We will alert you the moment a donor responds.</div>
+  <div style="background:var(--red-bg);border-radius:var(--r);padding:var(--s3);width:100%;margin-bottom:var(--s3);">
+    <div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:10px;"><span style="color:var(--t3);">Blood type</span><div class="bt bt-sm" style="width:auto;border-radius:8px;padding:2px 10px;font-size:13px;">A+</div></div>
+    <div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:10px;"><span style="color:var(--t3);">Hospital</span><strong>Lagos Island Hospital</strong></div>
+    <div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:10px;"><span style="color:var(--t3);">Urgency</span><span class="tag tag-r">🚨 Critical</span></div>
+    <div style="display:flex;justify-content:space-between;font-size:14px;"><span style="color:var(--t3);">Status</span><span class="tag tag-w">⏳ Searching donors</span></div>
+  </div>
+  <button class="btn-r" onclick="go('r-tracking')">Track my request</button>
+  <div style="margin-top:10px;"><button class="btn-o" onclick="go('r-home')" style="width:100%;">Back to home</button></div>
+</div>
+
+<!-- ═══════════════════════════════════
+     REQUESTER — TRACKING
+═══════════════════════════════════ -->
+<div id="r-tracking" class="screen">
+  <div class="back-row"><button class="back" onclick="go('r-home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>Back</button><div class="nav-title">Request Status</div></div>
+
+  <!-- Status hero -->
+  <div style="display:flex;flex-direction:column;align-items:center;padding:var(--s2) var(--s2) var(--s3);">
+    <div class="bt bt-xl" style="margin-bottom:var(--s2);">O−</div>
+    <span class="tag tag-r" style="font-size:13px;">🚨 Critical · Live</span>
+  </div>
+
+  <!-- Live stats -->
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;padding:0 var(--s2) var(--s2);">
+    <div style="background:var(--bg);border-radius:var(--r);padding:var(--s2);text-align:center;"><div style="font-size:28px;font-weight:800;color:var(--t1);">24</div><div style="font-size:11px;color:var(--t3);text-transform:uppercase;letter-spacing:0.5px;">Donors<br>Notified</div></div>
+    <div style="background:var(--bg);border-radius:var(--r);padding:var(--s2);text-align:center;"><div style="font-size:28px;font-weight:800;color:var(--warn);">3</div><div style="font-size:11px;color:var(--t3);text-transform:uppercase;letter-spacing:0.5px;">Donors<br>Responding</div></div>
+    <div style="background:var(--ok-bg);border-radius:var(--r);padding:var(--s2);text-align:center;"><div style="font-size:28px;font-weight:800;color:var(--ok);">1</div><div style="font-size:11px;color:var(--t3);text-transform:uppercase;letter-spacing:0.5px;">Match<br>Confirmed</div></div>
+  </div>
+
+  <!-- Matched donor (privacy protected) -->
+  <div class="sec">Confirmed match</div>
+  <div style="background:var(--ok-bg);border:1.5px solid var(--ok);border-radius:var(--r);padding:var(--s2);margin:0 var(--s2) var(--s2);">
+    <div style="display:flex;align-items:center;gap:var(--s2);margin-bottom:var(--s2);">
+      <div class="av" style="width:44px;height:44px;font-size:18px;">🩸</div>
+      <div><div style="font-size:14px;font-weight:700;color:var(--ok);">Verified O− Donor · On the way</div><div style="font-size:12px;color:var(--t3);">Contact details revealed below</div></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:8px;"><span style="color:var(--t3);">Donor phone</span><strong style="color:var(--red);">+234 803 *** *** (tap to call)</strong></div>
+    <div style="display:flex;justify-content:space-between;font-size:14px;"><span style="color:var(--t3);">ETA</span><strong>~15 minutes</strong></div>
+  </div>
+
+  <div class="priv"><span>🔒</span><p>Full donor name hidden for privacy. Contact number shared only because both sides confirmed this match.</p></div>
+
+  <div style="padding:var(--s2);display:flex;flex-direction:column;gap:10px;">
+    <button class="btn-r" onclick="go('r-fulfilled')">Mark request as fulfilled ✓</button>
+    <button class="btn-o" onclick="go('r-home')">Back to home</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════
+     REQUESTER — FULFILLED + THANK YOU
+═══════════════════════════════════ -->
+<div id="r-fulfilled" class="screen" style="justify-content:center;align-items:center;padding:var(--s4) var(--s3);background:var(--ok);">
+  <div style="font-size:64px;margin-bottom:var(--s2);">🙏</div>
+  <div style="font-size:26px;font-weight:800;color:white;text-align:center;margin-bottom:var(--s1);">Request fulfilled</div>
+  <div style="font-size:14px;color:rgba(255,255,255,0.8);text-align:center;line-height:1.7;margin-bottom:var(--s3);">So glad the blood was found. Would you like to send a thank you to the donor?</div>
+  <div style="background:white;border-radius:var(--r);padding:var(--s3);width:100%;margin-bottom:var(--s3);">
+    <label class="lbl" style="margin-bottom:8px;display:block;">Send a message to the donor (optional)</label>
+    <textarea class="inp" style="height:100px;padding:var(--s2);resize:none;" placeholder="e.g. Thank you so much. You saved my mother's life. God bless you."></textarea>
+  </div>
+  <button style="background:white;color:var(--ok);border:none;border-radius:var(--pill);height:54px;font-family:'Inter',sans-serif;font-size:16px;font-weight:700;cursor:pointer;width:100%;margin-bottom:10px;" onclick="go('r-home')">Send thank you</button>
+  <button style="background:transparent;color:rgba(255,255,255,0.8);border:2px solid rgba(255,255,255,0.4);border-radius:var(--pill);height:54px;font-family:'Inter',sans-serif;font-size:15px;font-weight:600;cursor:pointer;width:100%;" onclick="go('r-home')">Skip — back to home</button>
+</div>
+
+<!-- ═══════════════════════════════════
+     SICKLE CELL
+═══════════════════════════════════ -->
+<div id="sickle" class="screen">
+  <div class="back-row"><button class="back" onclick="go('d-home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>Back</button></div>
+  <div class="ph">Sickle Cell Match 🧬</div>
+  <div class="ps">Be someone's regular donor — not just for emergencies</div>
+  <div style="background:#F5F3FF;border:1.5px solid #7C3AED;border-radius:var(--r);padding:var(--s2);margin:0 var(--s2) var(--s2);">
+    <p style="font-size:13px;color:#5B21B6;line-height:1.6;">Sickle cell patients need frequent transfusions every few weeks. BloodLink matches them to a committed regular donor. This is the most life-changing thing you can do.</p>
+  </div>
+  <div class="sec">Patients needing a regular donor</div>
+  <div class="rrow crit" style="border-left-color:#7C3AED;" onclick="go('sickle-confirm')">
+    <div class="bt bt-md" style="background:#7C3AED;">O+</div>
+    <div class="ri"><h4>Tomilola, 8 — Lagos</h4><p>O+ · Every 6 weeks · Due in 4 days</p><div style="margin-top:4px;"><span class="tag" style="background:#F5F3FF;color:#7C3AED;">Your blood type matches</span></div></div>
+    <div style="margin-left:auto;font-weight:700;font-size:13px;color:#7C3AED;flex-shrink:0;">Become<br>her donor →</div>
+  </div>
+  <div class="rrow" style="border-left-color:#7C3AED;opacity:0.6;">
+    <div class="bt bt-md" style="background:#7C3AED;">B+</div>
+    <div class="ri"><h4>Tomilola, 14 — Abuja</h4><p>B+ · Every 8 weeks · Matched ✓</p></div>
+    <span class="tag tag-g" style="flex-shrink:0;">Matched</span>
+  </div>
+  <div class="rrow crit" style="border-left-color:#7C3AED;">
+    <div class="bt bt-md" style="background:#7C3AED;">A+</div>
+    <div class="ri"><h4>Tomilola, 22 — Kano</h4><p>A+ · Monthly · Urgent today</p><div style="margin-top:4px;"><span class="tag tag-r">Urgent today</span></div></div>
+    <div style="margin-left:auto;font-weight:700;font-size:13px;color:#7C3AED;flex-shrink:0;">Match →</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════
+     SICKLE CELL CONFIRM
+═══════════════════════════════════ -->
+<div id="sickle-confirm" class="screen" style="justify-content:center;align-items:center;padding:var(--s4) var(--s3);">
+  <div style="font-size:48px;margin-bottom:var(--s2);">🧬</div>
+  <div style="font-size:22px;font-weight:800;color:var(--t1);text-align:center;margin-bottom:var(--s1);">Become Tomilola's regular donor</div>
+  <div style="font-size:14px;color:var(--t3);text-align:center;line-height:1.7;margin-bottom:var(--s3);">You will be notified 5 days before each of Tomilola's scheduled transfusions. This is a voluntary commitment — you can step back at any time.</div>
+  <div style="background:#F5F3FF;border-radius:var(--r);padding:var(--s3);width:100%;margin-bottom:var(--s3);">
+    <div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:10px;"><span style="color:var(--t3);">Patient</span><strong>Tomilola, 8 — Lagos</strong></div>
+    <div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:10px;"><span style="color:var(--t3);">Blood type needed</span><strong>O Positive (O+)</strong></div>
+    <div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:10px;"><span style="color:var(--t3);">Frequency</span><strong>Every 6 weeks</strong></div>
+    <div style="display:flex;justify-content:space-between;font-size:14px;"><span style="color:var(--t3);">Hospital</span><strong>Lagos Island Hospital</strong></div>
+  </div>
+  <div class="priv" style="width:100%;margin-bottom:var(--s2);"><span>🔒</span><p>Tomilola's full name and family details are kept private. You will receive scheduled reminders and hospital contact details before each appointment.</p></div>
+  <button style="background:#7C3AED;color:white;border:none;border-radius:var(--pill);height:54px;font-family:'Inter',sans-serif;font-size:16px;font-weight:700;cursor:pointer;width:100%;margin-bottom:10px;" onclick="go('d-home')">Yes — I commit to this</button>
+  <button class="btn-o" style="width:100%;" onclick="go('sickle')">Go back</button>
+</div>
+
+<!-- ═══════════════════════════════════
+     ELIGIBILITY CHECKER
+═══════════════════════════════════ -->
+<div id="eligibility" class="screen">
+  <div class="back-row"><button class="back" onclick="go('d-home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>Back</button></div>
+  <div class="ph">Can I donate today?</div>
+  <div class="ps">5 quick questions — takes 30 seconds</div>
+  <div class="card" style="padding:var(--s2);margin-bottom:var(--s1);"><div style="font-size:14px;font-weight:600;color:var(--t1);margin-bottom:var(--s1);line-height:1.5;">Have you had malaria in the last 3 months?</div><div style="display:flex;gap:10px;"><div onclick="eq(this,'n')" style="flex:1;height:48px;border-radius:var(--pill);background:var(--ok-bg);border:2px solid var(--ok);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:var(--ok);cursor:pointer;">No ✓</div><div onclick="eq(this,'y')" style="flex:1;height:48px;border-radius:var(--pill);background:var(--bg);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:var(--t2);cursor:pointer;">Yes</div></div></div>
+  <div class="card" style="padding:var(--s2);margin-bottom:var(--s1);"><div style="font-size:14px;font-weight:600;color:var(--t1);margin-bottom:var(--s1);line-height:1.5;">Have you donated blood in the last 3 months?</div><div style="display:flex;gap:10px;"><div onclick="eq(this,'n')" style="flex:1;height:48px;border-radius:var(--pill);background:var(--ok-bg);border:2px solid var(--ok);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:var(--ok);cursor:pointer;">No ✓</div><div onclick="eq(this,'y')" style="flex:1;height:48px;border-radius:var(--pill);background:var(--bg);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:var(--t2);cursor:pointer;">Yes</div></div></div>
+  <div class="card" style="padding:var(--s2);margin-bottom:var(--s1);"><div style="font-size:14px;font-weight:600;color:var(--t1);margin-bottom:var(--s1);line-height:1.5;">Are you currently on antibiotics or antimalarials?</div><div style="display:flex;gap:10px;"><div onclick="eq(this,'n')" style="flex:1;height:48px;border-radius:var(--pill);background:var(--ok-bg);border:2px solid var(--ok);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:var(--ok);cursor:pointer;">No ✓</div><div onclick="eq(this,'y')" style="flex:1;height:48px;border-radius:var(--pill);background:var(--bg);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:var(--t2);cursor:pointer;">Yes</div></div></div>
+  <div class="card" style="padding:var(--s2);margin-bottom:var(--s1);"><div style="font-size:14px;font-weight:600;color:var(--t1);margin-bottom:var(--s1);line-height:1.5;">Do you weigh at least 50kg?</div><div style="display:flex;gap:10px;"><div onclick="eq(this,'y')" style="flex:1;height:48px;border-radius:var(--pill);background:var(--ok-bg);border:2px solid var(--ok);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:var(--ok);cursor:pointer;">Yes ✓</div><div onclick="eq(this,'n')" style="flex:1;height:48px;border-radius:var(--pill);background:var(--bg);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:var(--t2);cursor:pointer;">No</div></div></div>
+  <div class="card" style="padding:var(--s2);margin-bottom:var(--s2);"><div style="font-size:14px;font-weight:600;color:var(--t1);margin-bottom:var(--s1);line-height:1.5;">Are you between 18 and 65 years old?</div><div style="display:flex;gap:10px;"><div onclick="eq(this,'y')" style="flex:1;height:48px;border-radius:var(--pill);background:var(--ok-bg);border:2px solid var(--ok);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:var(--ok);cursor:pointer;">Yes ✓</div><div onclick="eq(this,'n')" style="flex:1;height:48px;border-radius:var(--pill);background:var(--bg);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:var(--t2);cursor:pointer;">No</div></div></div>
+  <div style="background:var(--ok-bg);border:1.5px solid var(--ok);border-radius:var(--r);padding:var(--s3);margin:0 var(--s2) var(--s2);text-align:center;"><div style="font-size:36px;margin-bottom:8px;">✅</div><div style="font-size:18px;font-weight:800;color:var(--ok);">You are eligible</div><div style="font-size:13px;color:var(--t2);margin-top:8px;line-height:1.6;">You can donate blood today. Respond to a nearby request or find a donation centre.</div></div>
+  <div style="padding:0 var(--s2) var(--s2);"><button class="btn-r" onclick="go('d-home')">See requests near me</button></div>
+</div>
+
+<!-- ═══════════════════════════════════
+     MYTH BUSTER
+═══════════════════════════════════ -->
+<div id="myths" class="screen bg">
+  <div class="back-row"><button class="back" onclick="go('d-settings')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>Back</button></div>
+  <div class="ph">Myth Buster 💥</div>
+  <div class="ps">The lies stopping Nigerians from saving lives.</div>
+  <div class="card" style="overflow:hidden;"><div style="background:var(--red-bg);padding:var(--s2);display:flex;gap:10px;"><span style="font-size:16px;flex-shrink:0;">🚫</span><p style="font-size:14px;font-weight:600;color:var(--t1);line-height:1.5;">"Donating blood makes you weak for weeks"</p></div><div style="padding:var(--s2);"><div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--ok);margin-bottom:6px;">✅ The Truth</div><p style="font-size:13px;color:var(--t2);line-height:1.6;">Your body replaces plasma within 24 hours. Red blood cells replenish in 4–6 weeks. Most donors feel normal within hours.</p><div style="font-size:11px;color:var(--t3);margin-top:6px;">WHO Blood Safety Guidelines</div></div></div>
+  <div class="card" style="overflow:hidden;"><div style="background:var(--red-bg);padding:var(--s2);display:flex;gap:10px;"><span style="font-size:16px;flex-shrink:0;">🚫</span><p style="font-size:14px;font-weight:600;color:var(--t1);line-height:1.5;">"You can get HIV from donating blood"</p></div><div style="padding:var(--s2);"><div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--ok);margin-bottom:6px;">✅ The Truth</div><p style="font-size:13px;color:var(--t2);line-height:1.6;">Donation uses sterile single-use needles disposed of immediately. Zero risk of infection from donating at a verified centre.</p><div style="font-size:11px;color:var(--t3);margin-top:6px;">NBTS Nigeria</div></div></div>
+  <div class="card" style="overflow:hidden;"><div style="background:var(--red-bg);padding:var(--s2);display:flex;gap:10px;"><span style="font-size:16px;flex-shrink:0;">🚫</span><p style="font-size:14px;font-weight:600;color:var(--t1);line-height:1.5;">"Hospitals sell your blood for profit"</p></div><div style="padding:var(--s2);"><div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--ok);margin-bottom:6px;">✅ The Truth</div><p style="font-size:13px;color:var(--t2);line-height:1.6;">Processing fees cover storage, testing and safety screening only. NBTS regulations prohibit selling donated blood in Nigeria.</p><div style="font-size:11px;color:var(--t3);margin-top:6px;">NBTS Nigeria</div></div></div>
+  <div class="card" style="overflow:hidden;"><div style="background:var(--red-bg);padding:var(--s2);display:flex;gap:10px;"><span style="font-size:16px;flex-shrink:0;">🚫</span><p style="font-size:14px;font-weight:600;color:var(--t1);line-height:1.5;">"Malaria means you can never donate again"</p></div><div style="padding:var(--s2);"><div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--ok);margin-bottom:6px;">✅ The Truth</div><p style="font-size:13px;color:var(--t2);line-height:1.6;">Wait 3 months after symptoms and completing treatment. Use the eligibility checker to confirm your status before responding.</p><div style="font-size:11px;color:var(--t3);margin-top:6px;">NBTS Donor Eligibility Guidelines</div></div></div>
+  <div class="card" style="overflow:hidden;"><div style="background:var(--red-bg);padding:var(--s2);display:flex;gap:10px;"><span style="font-size:16px;flex-shrink:0;">🚫</span><p style="font-size:14px;font-weight:600;color:var(--t1);line-height:1.5;">"Religious people should not donate blood"</p></div><div style="padding:var(--s2);"><div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--ok);margin-bottom:6px;">✅ The Truth</div><p style="font-size:13px;color:var(--t2);line-height:1.6;">Both Islamic scholars and Christian leaders confirm blood donation is permitted and encouraged. Saving a life is among the highest acts of worship.</p><div style="font-size:11px;color:var(--t3);margin-top:6px;">Islamic Medical Association of Nigeria; CAN</div></div></div>
+  <div style="height:var(--s1);"></div>
+</div>
+
+<!-- ═══════════════════════════════════
+     OFFLINE / EMERGENCY NUMBERS
+═══════════════════════════════════ -->
+<div id="offline" class="screen">
+  <div class="back-row"><button class="back" onclick="history.back ? go(prevScreen) : go('d-home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>Back</button></div>
+  <div class="ph">Emergency Numbers</div>
+  <div class="ps">Call these when you have no internet — all verified</div>
+  <div style="background:var(--warn-bg);border:1.5px solid var(--warn);border-radius:var(--r);padding:var(--s2);margin:0 var(--s2) var(--s2);display:flex;gap:10px;"><span style="font-size:20px;flex-shrink:0;">⚡</span><p style="font-size:13px;color:var(--warn);line-height:1.5;"><strong>No internet?</strong> These are verified Nigerian blood service numbers. Call directly — they operate 24 hours.</p></div>
+  <div class="sec">NBSA (National Blood Service Agency) — Lagos</div>
+  <div class="card">
+    <div class="srow"><div class="ico">🩸</div><div><h4>NBSA Lagos Centre</h4><p>21 Saka Tinubu St, Victoria Island · Verified</p></div><div class="sr"><a href="tel:+2348033883260" style="background:var(--red);color:white;border:none;border-radius:var(--pill);padding:8px 16px;font-family:'Inter',sans-serif;font-size:12px;font-weight:700;text-decoration:none;display:inline-block;">Call</a></div></div>
+    <div class="srow"><div class="ico">🩸</div><div><h4>NBSA Abuja HQ</h4><p>Plot 1460, Cotonou Cres, Wuse Zone 6 · Verified</p></div><div class="sr"><a href="tel:+2348033123372" style="background:var(--red);color:white;border:none;border-radius:var(--pill);padding:8px 16px;font-family:'Inter',sans-serif;font-size:12px;font-weight:700;text-decoration:none;display:inline-block;">Call</a></div></div>
+    <div class="srow"><div class="ico">🩸</div><div><h4>NBSA Oyo (Ibadan)</h4><p>Oyo State Specialist Hospital, Ring Road · Verified</p></div><div class="sr"><a href="tel:+2348033151599" style="background:var(--red);color:white;border:none;border-radius:var(--pill);padding:8px 16px;font-family:'Inter',sans-serif;font-size:12px;font-weight:700;text-decoration:none;display:inline-block;">Call</a></div></div>
+  </div>
+  <div class="sec" style="margin-top:var(--s2);">Lagos Emergency Services</div>
+  <div class="card">
+    <div class="srow"><div class="ico">🚑</div><div><h4>Lagos Emergency (LASAMBUS)</h4><p>767 or 112 — ambulance and emergency</p></div><div class="sr"><a href="tel:767" style="background:var(--red);color:white;border:none;border-radius:var(--pill);padding:8px 16px;font-family:'Inter',sans-serif;font-size:12px;font-weight:700;text-decoration:none;display:inline-block;">Call</a></div></div>
+    <div class="srow"><div class="ico">🏥</div><div><h4>LUTH Blood Bank</h4><p>Idi-Araba, Mushin, Lagos</p></div><div class="sr"><a href="tel:+23417745051" style="background:var(--red);color:white;border:none;border-radius:var(--pill);padding:8px 16px;font-family:'Inter',sans-serif;font-size:12px;font-weight:700;text-decoration:none;display:inline-block;">Call</a></div></div>
+  </div>
+  <div style="background:var(--bg);border-radius:var(--r);padding:var(--s2);margin:var(--s2) var(--s2) 0;"><p style="font-size:12px;color:var(--t3);line-height:1.6;">⚠️ Numbers verified March 2026. BloodLink recommends confirming numbers are still active before an emergency. If a number does not connect, try the next one on the list.</p></div>
+</div>
+
+<!-- ═══════════════════════════════════
+     DONOR PROFILE
+═══════════════════════════════════ -->
+<div id="d-profile" class="screen bg">
+  <div style="background:var(--red);padding:var(--s2) var(--s2) var(--s4);">
+    <div class="back-row" style="padding:0 0 var(--s2);"><button class="back w" onclick="go('d-home')"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button></div>
+    <div style="display:flex;align-items:center;gap:var(--s2);">
+      <div class="av" style="width:64px;height:64px;font-size:26px;">C</div>
+      <div><div style="font-size:20px;font-weight:800;color:white;">Tomilola</div><div style="font-size:13px;color:rgba(255,255,255,0.7);margin-top:2px;">Verified Donor · Lagos</div><span class="tag" style="background:rgba(255,255,255,0.2);color:white;font-size:11px;margin-top:4px;display:inline-block;">⭐ Regular Hero</span></div>
+    </div>
+  </div>
+  <!-- Stats -->
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;padding:0 var(--s2);margin-top:calc(-1*var(--s3));margin-bottom:var(--s2);">
+    <div style="background:white;border-radius:var(--r);padding:var(--s2);text-align:center;box-shadow:var(--sh2);cursor:pointer;" onclick="go('d-impact')"><div style="font-size:26px;font-weight:800;color:var(--red);">8</div><div style="font-size:11px;color:var(--t3);">Lives Saved</div></div>
+    <div style="background:white;border-radius:var(--r);padding:var(--s2);text-align:center;box-shadow:var(--sh2);"><div style="font-size:26px;font-weight:800;color:var(--red);">8</div><div style="font-size:11px;color:var(--t3);">Donations</div></div>
+    <div style="background:white;border-radius:var(--r);padding:var(--s2);text-align:center;box-shadow:var(--sh2);"><div style="font-size:14px;font-weight:800;color:var(--red);">Apr 15</div><div style="font-size:11px;color:var(--t3);">Next eligible</div></div>
+  </div>
+  <!-- Passport -->
+  <div class="sec">Donor Passport</div>
+  <div class="card" style="margin-bottom:var(--s2);">
+    <div class="srow"><span style="color:var(--t3);font-size:14px;">Blood Type</span><strong style="font-size:14px;margin-left:auto;">O Positive (O+)</strong></div>
+    <div class="srow"><span style="color:var(--t3);font-size:14px;">Compatibility</span><strong style="font-size:14px;margin-left:auto;">Universal Donor</strong></div>
+    <div class="srow"><span style="color:var(--t3);font-size:14px;">Last Donation</span><strong style="font-size:14px;margin-left:auto;">Jan 15, 2026</strong></div>
+    <div class="srow"><span style="color:var(--t3);font-size:14px;">Next Eligible</span><strong style="font-size:14px;margin-left:auto;">Apr 15, 2026</strong></div>
+    <div class="srow"><span style="color:var(--t3);font-size:14px;">Status</span><span class="tag tag-g" style="margin-left:auto;">✓ Verified</span></div>
+  </div>
+  <!-- History -->
+  <div class="sec">Donation History</div>
+  <div class="card">
+    <div class="srow"><div style="background:var(--red-bg);color:var(--red);font-size:11px;font-weight:800;padding:6px 8px;border-radius:10px;text-align:center;flex-shrink:0;line-height:1.4;">Jan 15<br>2026</div><div style="margin-left:var(--s1);"><h4>Lagos Island Hospital</h4><p>O+ · 1 unit · Emergency</p></div></div>
+    <div class="srow"><div style="background:var(--red-bg);color:var(--red);font-size:11px;font-weight:800;padding:6px 8px;border-radius:10px;text-align:center;flex-shrink:0;line-height:1.4;">Oct 8<br>2025</div><div style="margin-left:var(--s1);"><h4>LUTH Blood Bank</h4><p>O+ · 1 unit · Scheduled</p></div></div>
+    <div class="srow"><div style="background:var(--red-bg);color:var(--red);font-size:11px;font-weight:800;padding:6px 8px;border-radius:10px;text-align:center;flex-shrink:0;line-height:1.4;">Jul 3<br>2025</div><div style="margin-left:var(--s1);"><h4>Reddington Hospital</h4><p>O+ · 1 unit · Blood Drive</p></div></div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════
+     SETTINGS (shared)
+═══════════════════════════════════ -->
+<div id="d-settings" class="screen bg">
+  <div class="back-row"><button class="back" onclick="go('d-home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>Back</button></div>
+  <div class="ph">Settings</div>
+  <div class="sec" style="margin-top:var(--s1);">Notifications</div>
+  <div class="card" style="margin-bottom:var(--s2);">
+    <div class="srow"><div class="ico">🚨</div><div><h4>Emergency Alerts</h4><p>Nearby urgent requests</p></div><div class="sr"><div class="tog on" onclick="this.classList.toggle('on')"></div></div></div>
+    <div class="srow"><div class="ico">🩸</div><div><h4>Eligibility Reminder</h4><p>When you can donate again</p></div><div class="sr"><div class="tog on" onclick="this.classList.toggle('on')"></div></div></div>
+    <div class="srow"><div class="ico">🧬</div><div><h4>Sickle Cell Reminders</h4><p>Scheduled transfusion alerts</p></div><div class="sr"><div class="tog on" onclick="this.classList.toggle('on')"></div></div></div>
+  </div>
+  <div class="sec">Privacy</div>
+  <div class="card" style="margin-bottom:var(--s2);">
+    <div class="srow"><div class="ico">👤</div><div><h4>Anonymous on Feed</h4><p>Your name never shown publicly</p></div><div class="sr"><div class="tog on" onclick="this.classList.toggle('on')"></div></div></div>
+    <div class="srow"><div class="ico">📍</div><div><h4>Location Access</h4><p>Required for nearby matching</p></div><div class="sr"><div class="tog on" onclick="this.classList.toggle('on')"></div></div></div>
+    <div class="srow"><div class="ico">💌</div><div><h4>Receive Thank Yous</h4><p>Messages from patients helped</p></div><div class="sr"><div class="tog on" onclick="this.classList.toggle('on')"></div></div></div>
+  </div>
+  <div class="sec">Account</div>
+  <div class="card">
+    <div class="srow"><div class="ico">🧬</div><div><h4>Update Blood Type</h4><p>Verify at a donation centre</p></div><div class="sr" style="color:var(--t3);">›</div></div>
+    <div class="srow"><div class="ico">📄</div><div><h4>Export Donor Passport</h4><p>PDF for hospital visits</p></div><div class="sr" style="color:var(--t3);">›</div></div>
+    <div class="srow"><div class="ico">🔑</div><div><h4>Change Password</h4><p></p></div><div class="sr" style="color:var(--t3);">›</div></div>
+    <div class="srow"><div class="ico">🗑️</div><div><h4>Delete Account</h4><p>Remove all your data</p></div><div class="sr" style="color:var(--t3);">›</div></div>
+  </div>
+  <div style="padding:var(--s2);">
+    <button class="btn-o" onclick="go('splash')" style="color:#CC0000;border-color:#CC0000;">Log out</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════
+     BOTTOM NAV — DONOR
+═══════════════════════════════════ -->
+<div class="bnav" id="bnav" style="display:none;">
+  <div class="ni on" id="nav0" onclick="navGo('d-home',0)">
+    <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    <span>Home</span>
+  </div>
+  <div class="ni" id="nav1" onclick="go('eligibility')">
+    <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+    <span>Eligibility</span>
+  </div>
+  <div class="ni-c" onclick="go('d-home')">
+    <div class="ni-c-btn">
+      <svg viewBox="0 0 24 24" fill="white" stroke="none"><path d="M12 2C12 2 4 11 4 16C4 20.4 7.6 24 12 24C16.4 24 20 20.4 20 16C20 11 12 2 12 2Z"/></svg>
+    </div>
+    <span>Donate</span>
+  </div>
+  <div class="ni" id="nav3" onclick="go('d-profile')">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20v-1a8 8 0 0116 0v1"/></svg>
+    <span>Profile</span>
+  </div>
+  <div class="ni" id="nav4" onclick="go('d-settings')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+    <span>Settings</span>
+  </div>
+</div>
+
+<!-- REQUESTER NAV -->
+<div class="bnav" id="rbnav" style="display:none;">
+  <div class="ni on" id="rnav0" onclick="go('r-home')">
+    <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    <span>Home</span>
+  </div>
+  <div class="ni" id="rnav1" onclick="go('r-tracking')">
+    <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+    <span>Track</span>
+  </div>
+  <div class="ni-c" onclick="go('r-post')">
+    <div class="ni-c-btn">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+    </div>
+    <span>Post</span>
+  </div>
+  <div class="ni" id="rnav3" onclick="go('offline')">
+    <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 1h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+    <span>Emergency</span>
+  </div>
+  <div class="ni" id="rnav4" onclick="go('r-settings')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+    <span>Settings</span>
+  </div>
+</div>
+
+
+<div id="r-settings" class="screen bg">
+  <div class="back-row"><button class="back" onclick="go('r-home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>Back</button></div>
+  <div class="ph">My Account</div>
+  <div style="display:flex;flex-direction:column;align-items:center;padding:var(--s1) var(--s2) var(--s3);">
+    <div class="av" style="width:64px;height:64px;font-size:26px;margin-bottom:var(--s2);">N</div>
+    <div style="font-size:18px;font-weight:800;color:var(--t1);">Tomilola</div>
+    <div style="font-size:13px;color:var(--t3);margin-top:4px;"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="f29c959d889bb2979f939b9edc919d9f">[email&#160;protected]</a> · Hospital</div>
+  </div>
+  <div class="sec">Notifications</div>
+  <div class="card" style="margin-bottom:var(--s2);">
+    <div class="srow"><div class="ico">🩸</div><div><h4>Donor Match Alert</h4><p>When a donor confirms your request</p></div><div class="sr"><div class="tog on" onclick="this.classList.toggle('on')"></div></div></div>
+    <div class="srow"><div class="ico">📍</div><div><h4>Nearby Donor Available</h4><p>Donors responding to your request</p></div><div class="sr"><div class="tog on" onclick="this.classList.toggle('on')"></div></div></div>
+  </div>
+  <div class="sec">Privacy</div>
+  <div class="card" style="margin-bottom:var(--s2);">
+    <div class="srow"><div class="ico">🔒</div><div><h4>Contact Privacy</h4><p>Phone only shown after confirmed match</p></div><div class="sr"><div class="tog on" onclick="this.classList.toggle('on')"></div></div></div>
+  </div>
+  <div class="sec">Account</div>
+  <div class="card">
+    <div class="srow"><div class="ico">✏️</div><div><h4>Edit Profile</h4><p>Update your name and contact</p></div><div class="sr" style="color:var(--t3);">›</div></div>
+    <div class="srow"><div class="ico">🔑</div><div><h4>Change Password</h4><p></p></div><div class="sr" style="color:var(--t3);">›</div></div>
+    <div class="srow"><div class="ico">🗑️</div><div><h4>Delete Account</h4><p>Remove all your data</p></div><div class="sr" style="color:var(--t3);">›</div></div>
+  </div>
+  <div style="padding:var(--s2);">
+    <button class="btn-o" onclick="go('splash')" style="color:#CC0000;border-color:#CC0000;">Log out</button>
+  </div>
+</div>
+
+</div><!-- /phone -->
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// ── NAVIGATION ──
+let prevScreen = 'd-home';
+const DARK_SB = ['d-impact','r-fulfilled'];
+const NO_NAV = ['splash','d-signup','r-signup','signin','d-confirm','d-matched','d-log','r-confirm','r-fulfilled','sickle-confirm'];
+
+// Requester screens — show requester nav
+const R_SCREENS = ['r-home','r-post','r-confirm','r-tracking','r-fulfilled','r-settings'];
+
+function go(id) {
+  const cur = document.querySelector('.screen.active');
+  if (cur) prevScreen = cur.id;
+
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const t = document.getElementById(id);
+  if (!t) return;
+  t.classList.add('active');
+  t.scrollTop = 0;
+
+  // Status bar
+  const sb = document.getElementById('sb');
+  sb.className = DARK_SB.includes(id) ? 'sb red-sb' : 'sb';
+
+  // Show correct nav
+  const dNav = document.getElementById('bnav');
+  const rNav = document.getElementById('rbnav');
+  if (NO_NAV.includes(id)) {
+    dNav.style.display = 'none';
+    rNav.style.display = 'none';
+  } else if (R_SCREENS.includes(id)) {
+    dNav.style.display = 'none';
+    rNav.style.display = 'flex';
+    // highlight correct requester nav item
+    document.querySelectorAll('#rbnav .ni').forEach(n => n.classList.remove('on'));
+    const rMap = {'r-home':0,'r-tracking':1,'r-post':2,'offline':3,'r-settings':4};
+    const ri = rMap[id];
+    if (ri !== undefined) {
+      const rItems = document.querySelectorAll('#rbnav .ni');
+      const real = ri < 2 ? ri : ri + 1;
+      if (rItems[real]) rItems[real].classList.add('on');
+    }
+  } else {
+    rNav.style.display = 'none';
+    dNav.style.display = 'flex';
+    // highlight correct donor nav item
+    document.querySelectorAll('#bnav .ni').forEach(n => n.classList.remove('on'));
+    const dMap = {'d-home':0,'eligibility':1,'d-req-detail':0,'d-profile':3,'d-settings':4,'sickle':4,'myths':4,'d-impact':3,'d-log':3};
+    const di = dMap[id];
+    if (di !== undefined) {
+      const dItems = document.querySelectorAll('#bnav .ni');
+      const real = di < 2 ? di : di + 1;
+      if (dItems[real]) dItems[real].classList.add('on');
+    }
+  }
+}
+
+// ── ONBOARDING STEPS ──
+function showStep(prefix, n) {
+  [1,2,3].forEach(i => {
+    const el = document.getElementById(prefix + i);
+    if (el) el.style.display = i === n ? 'flex' : 'none';
+  });
+}
+
+// ── BLOOD TYPE PICKER ──
+function pickBT(el) {
+  el.closest('.btg').querySelectorAll('.bto').forEach(b => b.classList.remove('on'));
+  el.classList.add('on');
+}
+
+// ── URGENCY ──
+function setU(v) {
+  const n = document.getElementById('uN');
+  const c = document.getElementById('uC');
+  if (v === 'c') {
+    c.style.cssText = 'flex:1;height:44px;border-radius:100px;background:var(--red);border:2px solid var(--red);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:white;cursor:pointer;';
+    n.style.cssText = 'flex:1;height:44px;border-radius:100px;background:var(--bg);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:var(--t2);cursor:pointer;';
+  } else {
+    n.style.cssText = 'flex:1;height:44px;border-radius:100px;background:var(--t1);border:2px solid var(--t1);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:white;cursor:pointer;';
+    c.style.cssText = 'flex:1;height:44px;border-radius:100px;background:transparent;border:2px solid var(--red);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:var(--red);cursor:pointer;';
+  }
+}
+
+// ── REQUESTER TYPE ──
+function setRType(v) {
+  const h = document.getElementById('rHosp');
+  const f = document.getElementById('rFam');
+  if (v === 'hospital') {
+    h.style.cssText = 'flex:1;height:48px;border-radius:100px;background:var(--red);border:2px solid var(--red);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:white;cursor:pointer;';
+    f.style.cssText = 'flex:1;height:48px;border-radius:100px;background:transparent;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:var(--t2);cursor:pointer;';
+  } else {
+    f.style.cssText = 'flex:1;height:48px;border-radius:100px;background:var(--red);border:2px solid var(--red);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:white;cursor:pointer;';
+    h.style.cssText = 'flex:1;height:48px;border-radius:100px;background:transparent;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:var(--t2);cursor:pointer;';
+  }
+}
+
+// ── ELIGIBILITY ──
+function eq(el, v) {
+  const p = el.closest('div[style]') || el.parentNode;
+  p.querySelectorAll('div[onclick]').forEach(o => {
+    o.style.background = 'var(--bg)';
+    o.style.borderColor = 'var(--border)';
+    o.style.color = 'var(--t2)';
+  });
+  if (v === 'y') { el.style.background = 'var(--ok-bg)'; el.style.borderColor = 'var(--ok)'; el.style.color = 'var(--ok)'; }
+  else { el.style.background = 'var(--red-bg)'; el.style.borderColor = 'var(--red)'; el.style.color = 'var(--red)'; }
+}
+
+// ── MYTH OF THE WEEK ──
+const MYTHS = [
+  { myth: '"Donating blood makes you weak for weeks"', truth: 'Your body replaces plasma within 24 hours. Most donors feel completely normal the same day.', day: 'Monday' },
+  { myth: '"You can get HIV from donating blood"', truth: 'Sterile single-use needles are used and immediately destroyed. Zero infection risk at a verified centre.', day: 'Tuesday' },
+  { myth: '"Hospitals sell your blood for profit"', truth: 'Processing fees cover storage and safety testing only. NBSA regulations strictly prohibit selling donated blood.', day: 'Wednesday' },
+  { myth: '"Malaria means you can never donate again"', truth: 'Wait 3 months after treatment is complete, then you are fully eligible again.', day: 'Thursday' },
+  { myth: '"Religious people should not donate blood"', truth: 'Both Islamic scholars and Christian leaders confirm donation is permitted and encouraged.', day: 'Friday' },
+  { myth: '"Thin people do not have enough blood to donate"', truth: 'You only need to weigh 50kg. Blood volume is not determined by body size alone.', day: 'Saturday' },
+  { myth: '"Donating blood is only for young people"', truth: 'Anyone aged 18–65 in good health can donate. Age alone does not disqualify you.', day: 'Sunday' }
+];
+
+function loadMythCard() {
+  const day = new Date().getDay();
+  const idx = day === 0 ? 6 : day - 1;
+  const m = MYTHS[idx];
+  const el = document.getElementById('motwMyth');
+  const tr = document.getElementById('motwTruth');
+  const dy = document.getElementById('motwDay');
+  if (el) el.textContent = m.myth;
+  if (tr) tr.textContent = m.truth;
+  if (dy) dy.textContent = m.day;
+}
+
+// ── INIT ──
+go('splash');
+loadMythCard();
+</script>
+</body>
+</html>
